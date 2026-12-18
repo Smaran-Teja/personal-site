@@ -6,6 +6,15 @@
     <meta name="description" content="Computer Science undergraduate at Northeastern University. Programming Languages researcher. Click to read more...">
     <meta name="keywords" content="Smaran Teja Penikelapati, Computer Science, Northeastern University, Programming Languages">
     <link rel="canonical" href="https://smaran.io/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smaran.io/">
+    <meta property="og:title" content="Smaran Teja">
+    <meta property="og:description" content="Computer Science undergraduate at Northeastern University. Programming languages research at the PRL.">
+    <meta property="og:image" content="https://smaran.io/profile.jpeg">
+    <meta name="twitter:card" content="summary">
     <title>Smaran Teja</title>
     <style>
         * {
@@ -17,7 +26,8 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
             max-width: 600px;
-            margin: 0 auto;
+            margin: 0 0 0 max(0px, calc((100vw - 600px) / 2));
+            transition: margin-left 0.25s ease;
             padding: 60px 30px;
             line-height: 1.7;
             color: #333;
@@ -61,12 +71,49 @@
         }
 
         a {
-            color: #0066cc;
-            text-decoration: none;
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-decoration-color: #ccc;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: text-decoration-color 0.15s;
         }
 
         a:hover {
+            text-decoration-color: #1a1a1a;
+        }
+
+        .inline-link {
+            font: inherit;
+            color: #1a1a1a;
+            background: none;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
             text-decoration: underline;
+            text-decoration-color: #ccc;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: text-decoration-color 0.15s;
+        }
+
+        .inline-link:hover {
+            text-decoration-color: #1a1a1a;
+        }
+
+        h2 a {
+            text-decoration: none;
+        }
+
+        h2 a::after {
+            content: " \2197";
+            letter-spacing: 0;
+            color: #999;
+            transition: color 0.15s;
+        }
+
+        h2 a:hover::after {
+            color: #1a1a1a;
         }
 
         .ta-role {
@@ -100,17 +147,39 @@
             color: #777;
         }
 
+        .featured h2 {
+            margin-bottom: 6px;
+        }
+
+        .featured .project:last-child {
+            margin-bottom: 0;
+        }
+
         .project {
-            margin-bottom: 22px;
+            position: relative;
+            margin: 0 -12px 8px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            transition: background-color 0.15s;
+        }
+
+        .project:hover {
+            background: #f0f7f6;
+        }
+
+        .project:has(.project-name:focus-visible) {
+            outline: 2px solid #1f6f6b;
+            outline-offset: -2px;
         }
 
         .project p {
             margin-bottom: 6px;
-            color: #666;
+            color: #444;
         }
 
         .timeline {
             display: flex;
+            flex-wrap: wrap;
             align-items: flex-end;
             gap: 10px;
             font-size: 12px;
@@ -118,12 +187,18 @@
             color: #999;
         }
 
+        .timeline-label {
+            flex-basis: 100%;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
         .spark rect {
-            fill: #949494;
+            fill: #2a9d8f;
         }
 
         .spark rect:hover {
-            fill: #333;
+            fill: #1f6f6b;
         }
 
         .spark line {
@@ -147,6 +222,7 @@
             flex-shrink: 0;
             border-radius: 50%;
             object-fit: cover;
+            filter: grayscale(20%);
         }
 
         .tagline {
@@ -156,26 +232,107 @@
         .project-name {
             font: inherit;
             font-weight: 600;
-            color: #0066cc;
+            color: #1f6f6b;
             background: none;
             border: 0;
             padding: 0;
             cursor: pointer;
         }
 
-        .project-name:hover {
-            text-decoration: underline;
+        .project-name:focus-visible {
+            outline: none;
         }
 
+        /* the whole project card opens its write-up */
+        .project-name::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+        }
+
+        /* keep inline links and timeline tooltips usable above the card */
+        .project p a,
+        .project .spark {
+            position: relative;
+            z-index: 1;
+        }
+
+        .chev {
+            position: absolute;
+            right: 14px;
+            bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 20px;
+            line-height: 20px;
+            color: #1f6f6b;
+            transition: transform 0.15s;
+        }
+
+        .chev-word {
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 20px;
+            padding-top: 2px;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+
+        .project:hover .chev-word,
+        .project:has(.project-name:focus-visible) .chev-word {
+            opacity: 1;
+        }
+
+        @media (max-width: 480px) {
+            .chev-word {
+                display: none;
+            }
+        }
+
+        .project:hover .chev {
+            transform: translateX(2px);
+            color: #1f6f6b;
+        }
+
+        /* write-ups open as a side panel; the page shifts left to stay visible */
         dialog {
             border: 0;
             padding: 0;
-            margin: auto;
-            width: calc(100% - 40px);
-            max-width: 560px;
-            border-radius: 8px;
+            margin: 0 0 0 auto;
+            width: min(560px, 100%);
+            max-width: none;
+            height: 100dvh;
+            max-height: none;
             color: #333;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            box-shadow: -12px 0 40px rgba(0, 0, 0, 0.1);
+        }
+
+        dialog[open] {
+            animation: panel-in 0.25s ease-out;
+        }
+
+        @keyframes panel-in {
+            from { transform: translateX(100%); }
+        }
+
+        body:has(dialog[open]) {
+            margin-left: max(0px, calc((100vw - 600px - 560px) / 2));
+        }
+
+        /* keep the card that was opened marked while its panel is open */
+        body:has(#dlg-probalog[open]) .project:has([commandfor="dlg-probalog"]),
+        body:has(#dlg-roulette[open]) .project:has([commandfor="dlg-roulette"]),
+        body:has(#dlg-feedbot[open]) .project:has([commandfor="dlg-feedbot"]),
+        body:has(#dlg-synth[open]) .project:has([commandfor="dlg-synth"]) {
+            background: #f0f7f6;
+            box-shadow: inset 3px 0 0 #1f6f6b;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body { transition: none; }
+            dialog[open] { animation: none; }
         }
 
         .dlg h3:focus {
@@ -183,7 +340,7 @@
         }
 
         dialog::backdrop {
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.06);
         }
 
         .dlg {
@@ -235,16 +392,10 @@
         }
 
         .plots {
-            display: flex;
-            gap: 12px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
             margin: 18px 0 4px;
-        }
-
-        .plots a {
-            flex: 0 0 100%;
-            scroll-snap-align: start;
         }
 
         .plots img {
@@ -283,7 +434,7 @@
         }
 
         .dlg-nav button:hover {
-            color: #0066cc;
+            color: #1a1a1a;
         }
 
         .dlg pre {
@@ -314,7 +465,7 @@
 </head>
 <body>
     <header class="intro">
-        <img src="profile.jpeg" alt="Smaran Teja Penikelapati" class="profile-image">
+        <img src="img/profile.jpg" alt="Smaran Teja Penikelapati" class="profile-image" width="88" height="88">
         <div>
             <h1>Hi! I'm Smaran Teja.</h1>
             <p class="tagline">Computer Science undergrad at Northeastern University</p>
@@ -323,29 +474,42 @@
 
     <h2>About Me</h2>
     <p>
-        I work at the <a href="https://prl.khoury.northeastern.edu">PRL (Programming Research Laboratory)</a> on the <a href="https://github.com/neuppl/probalog">Probalog</a> probabilistic logic programming language, and I'm helping out with Professor Steven Holtzen's Fall 2026 class <a href="https://sholtzen.dev/fall26-pwp/index.html">Programming with probabilities</a>.
+        I'm currently working at the <a href="https://prl.khoury.northeastern.edu">PRL (Programming Research Laboratory)</a> on the <button class="inline-link" commandfor="dlg-probalog" command="show-modal">Probalog</button> probabilistic logic programming language, and I'm helping out with Professor Steven Holtzen's Fall 2026 class <a href="https://sholtzen.dev/fall26-pwp/index.html">Programming with probabilities</a>.
     </p>
 
 
-    <h2>Research/Projects</h2>
-    <div class="project">
-        <p><button class="project-name" commandfor="dlg-probalog" command="show-modal">Probalog</button>: A Probabilistic logic programming language implementation.</p>
-        <!-- probalog (timeline): {30: 2, 31: 4, 32: 5, 33: 5, 34: 4, 35: 2} -->
-        <span class="timeline"><svg class="spark" width="286" height="20" role="img" aria-label="probalog: effort per month on a 1 to 5 scale, Jul '26 – Dec '26">
+    <section class="featured">
+        <h2>Research/Projects</h2>
+        <div class="project">
+            <p><button class="project-name" commandfor="dlg-probalog" command="show-modal">Probalog<span class="chev" aria-hidden="true"><span class="chev-word">Details </span>&rsaquo;</span></button>: An efficient and fast Probabilistic logic programming language.</p>
+            <!-- probalog (timeline): {30: 2, 31: 4, 32: 5, 33: 5, 34: 4, 35: 2} -->
+        <span class="timeline"><svg class="spark" width="286" height="28" role="img" aria-label="probalog contribution timeline: effort per month on a 1 to 5 scale, Jul '26 – Dec '26">
         <line x1="0" y1="16.5" x2="286" y2="16.5"/>
+        <line x1="0.5" y1="16" x2="0.5" y2="19"/><text x="0" y="27">Jan '24</text>
+        <line x1="48.5" y1="16" x2="48.5" y2="19"/><text x="48" y="27">Jul '24</text>
+        <line x1="96.5" y1="16" x2="96.5" y2="19"/><text x="96" y="27">Jan '25</text>
+        <line x1="144.5" y1="16" x2="144.5" y2="19"/><text x="144" y="27">Jul '25</text>
+        <line x1="192.5" y1="16" x2="192.5" y2="19"/><text x="192" y="27">Jan '26</text>
+        <line x1="240.5" y1="16" x2="240.5" y2="19"/><text x="240" y="27">Jul '26</text>
         <rect x="240" y="10" width="6" height="6" rx="1"><title>Jul 2026: effort 2/5</title></rect>
         <rect x="248" y="3" width="6" height="13" rx="1"><title>Aug 2026: effort 4/5</title></rect>
         <rect x="256" y="0" width="6" height="16" rx="1"><title>Sep 2026: effort 5/5</title></rect>
         <rect x="264" y="0" width="6" height="16" rx="1"><title>Oct 2026: effort 5/5</title></rect>
         <rect x="272" y="3" width="6" height="13" rx="1"><title>Nov 2026: effort 4/5</title></rect>
         <rect x="280" y="10" width="6" height="6" rx="1"><title>Dec 2026: effort 2/5</title></rect>
-        </svg></span>
-    </div>
-    <div class="project">
-        <p><button class="project-name" commandfor="dlg-roulette" command="show-modal">Roulette benchmarking suite</button>: A collection of programs that measure the performance characteristics of Roulette.</p>
-        <!-- roulette (timeline): {16: 1, 17: 1, 18: 1, 19: 2, 20: 4, 21: 5, 22: 5, 23: 4, 24: 2, 25: 2, 26: 2, 27: 2, 28: 1} -->
-        <span class="timeline"><svg class="spark" width="286" height="20" role="img" aria-label="roulette: effort per month on a 1 to 5 scale, May '25 – May '26">
+        </svg><span class="timeline-label">Contribution timeline</span></span></span></span>
+        </div>
+        <div class="project">
+            <p><button class="project-name" commandfor="dlg-roulette" command="show-modal">Roulette benchmarking suite<span class="chev" aria-hidden="true"><span class="chev-word">Details </span>&rsaquo;</span></button>: A collection of programs that measure the performance characteristics of Roulette.</p>
+            <!-- roulette (timeline): {16: 1, 17: 1, 18: 1, 19: 2, 20: 4, 21: 5, 22: 5, 23: 4, 24: 2, 25: 2, 26: 2, 27: 2, 28: 1} -->
+        <span class="timeline"><svg class="spark" width="286" height="28" role="img" aria-label="roulette contribution timeline: effort per month on a 1 to 5 scale, May '25 – May '26">
         <line x1="0" y1="16.5" x2="286" y2="16.5"/>
+        <line x1="0.5" y1="16" x2="0.5" y2="19"/><text x="0" y="27">Jan '24</text>
+        <line x1="48.5" y1="16" x2="48.5" y2="19"/><text x="48" y="27">Jul '24</text>
+        <line x1="96.5" y1="16" x2="96.5" y2="19"/><text x="96" y="27">Jan '25</text>
+        <line x1="144.5" y1="16" x2="144.5" y2="19"/><text x="144" y="27">Jul '25</text>
+        <line x1="192.5" y1="16" x2="192.5" y2="19"/><text x="192" y="27">Jan '26</text>
+        <line x1="240.5" y1="16" x2="240.5" y2="19"/><text x="240" y="27">Jul '26</text>
         <rect x="128" y="13" width="6" height="3" rx="1"><title>May 2025: effort 1/5</title></rect>
         <rect x="136" y="13" width="6" height="3" rx="1"><title>Jun 2025: effort 1/5</title></rect>
         <rect x="144" y="13" width="6" height="3" rx="1"><title>Jul 2025: effort 1/5</title></rect>
@@ -360,12 +524,18 @@
         <rect x="216" y="10" width="6" height="6" rx="1"><title>Apr 2026: effort 2/5</title></rect>
         <rect x="224" y="13" width="6" height="3" rx="1"><title>May 2026: effort 1/5</title></rect>
         </svg></span>
-    </div>
-    <div class="project">
-        <p><button class="project-name" commandfor="dlg-feedbot" command="show-modal">Feedbot</button>: An LLM-based hint-generator for Fundamentals 1 (<a href="https://pages.github.khoury.northeastern.edu/2500/2024F/feedbot.html">CS 2500</a>) assignment submissions.</p>
-        <!-- feedbot (timeline): {4: 1, 5: 1, 6: 2, 7: 3, 8: 5, 9: 4, 10: 4, 11: 2} -->
-        <span class="timeline"><svg class="spark" width="286" height="20" role="img" aria-label="feedbot: effort per month on a 1 to 5 scale, May '24 – Dec '24">
+        </div>
+        <div class="project">
+            <p><button class="project-name" commandfor="dlg-feedbot" command="show-modal">Feedbot<span class="chev" aria-hidden="true"><span class="chev-word">Details </span>&rsaquo;</span></button>: An LLM-based hint-generator for Fundamentals 1 (<a href="https://pages.github.khoury.northeastern.edu/2500/2024F/feedbot.html">CS 2500</a>) assignment submissions.</p>
+            <!-- feedbot (timeline): {4: 1, 5: 1, 6: 2, 7: 3, 8: 5, 9: 4, 10: 4, 11: 2} -->
+        <span class="timeline"><svg class="spark" width="286" height="28" role="img" aria-label="feedbot contribution timeline: effort per month on a 1 to 5 scale, May '24 – Dec '24">
         <line x1="0" y1="16.5" x2="286" y2="16.5"/>
+        <line x1="0.5" y1="16" x2="0.5" y2="19"/><text x="0" y="27">Jan '24</text>
+        <line x1="48.5" y1="16" x2="48.5" y2="19"/><text x="48" y="27">Jul '24</text>
+        <line x1="96.5" y1="16" x2="96.5" y2="19"/><text x="96" y="27">Jan '25</text>
+        <line x1="144.5" y1="16" x2="144.5" y2="19"/><text x="144" y="27">Jul '25</text>
+        <line x1="192.5" y1="16" x2="192.5" y2="19"/><text x="192" y="27">Jan '26</text>
+        <line x1="240.5" y1="16" x2="240.5" y2="19"/><text x="240" y="27">Jul '26</text>
         <rect x="32" y="13" width="6" height="3" rx="1"><title>May 2024: effort 1/5</title></rect>
         <rect x="40" y="13" width="6" height="3" rx="1"><title>Jun 2024: effort 1/5</title></rect>
         <rect x="48" y="10" width="6" height="6" rx="1"><title>Jul 2024: effort 2/5</title></rect>
@@ -375,11 +545,11 @@
         <rect x="80" y="3" width="6" height="13" rx="1"><title>Nov 2024: effort 4/5</title></rect>
         <rect x="88" y="10" width="6" height="6" rx="1"><title>Dec 2024: effort 2/5</title></rect>
         </svg></span>
-    </div>
-    <div class="project">
-        <p><button class="project-name" commandfor="dlg-synth" command="show-modal">Synth</button>: A program synthesis framework with doctests and property testing infrastructure in Python.</p>
-        <!-- synth (timeline): {0: 1, 1: 1, 2: 5, 3: 3, 4: 4, 5: 2, 6: 1, 12: 1, 13: 2, 14: 5, 15: 5, 16: 1} -->
-        <span class="timeline"><svg class="spark" width="286" height="28" role="img" aria-label="synth: effort per month on a 1 to 5 scale, Jan '24 – May '25">
+        </div>
+        <div class="project">
+            <p><button class="project-name" commandfor="dlg-synth" command="show-modal">Synth<span class="chev" aria-hidden="true"><span class="chev-word">Details </span>&rsaquo;</span></button>: A program synthesis framework with doctests and property testing infrastructure in Python.</p>
+            <!-- synth (timeline): {0: 1, 1: 1, 2: 5, 3: 3, 4: 4, 5: 2, 6: 1, 12: 1, 13: 2, 14: 5, 15: 5, 16: 1} -->
+        <span class="timeline"><svg class="spark" width="286" height="28" role="img" aria-label="synth contribution timeline: effort per month on a 1 to 5 scale, Jan '24 – May '25">
         <line x1="0" y1="16.5" x2="286" y2="16.5"/>
         <line x1="0.5" y1="16" x2="0.5" y2="19"/><text x="0" y="27">Jan '24</text>
         <line x1="48.5" y1="16" x2="48.5" y2="19"/><text x="48" y="27">Jul '24</text>
@@ -400,7 +570,8 @@
         <rect x="120" y="0" width="6" height="16" rx="1"><title>Apr 2025: effort 5/5</title></rect>
         <rect x="128" y="13" width="6" height="3" rx="1"><title>May 2025: effort 1/5</title></rect>
         </svg></span>
-    </div>
+        </div>
+    </section>
 
 
     <h2>Teaching assistantships</h2>
@@ -419,7 +590,7 @@
         <br>
         <svg class="icon" role="img" aria-label="Northeastern email"><use href="#i-mail"/></svg><a href="mailto:penikelapati.sm@northeastern.edu">penikelapati.sm@northeastern.edu</a>
         <br>
-        <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>thatrandombot (Discord)
+        <svg class="icon" role="img" aria-label="Discord"><use href="#i-discord"/></svg>thatrandombot
     </p>
 
     <h2>Links</h2>
@@ -431,10 +602,10 @@
 
     <h2><a href="resume.pdf">Resume</a></h2>
 
-    <!-- Icon sprite (Feather icons, MIT) -->
+    <!-- Icon sprite (Feather icons, MIT; Discord logo from Simple Icons, CC0) -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
-        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+        <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
         <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
         <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
     </svg>
@@ -445,8 +616,20 @@
             <button class="dlg-close" commandfor="dlg-probalog" command="close" aria-label="Close">&times;</button>
             <h3 id="dlg-probalog-title" tabindex="-1" autofocus>Probalog</h3>
             <p class="dlg-links"><a href="https://github.com/neuppl/probalog">GitHub repo &rarr;</a></p>
-            <p>Probalog is a fast implementation of probabilistic datalog. It uses a BDD (binary decision diagram) library to do probabilistic inference for logic programs, outperforming existing state-of-the-art implementations like ProbLog. Here's a cactus plot of its performance against other similar languages on a collection of benchmarks.</p>
-            <img class="figure" src="probalog%20cactus%20plot.png" alt="Cactus plot of instances solved versus time limit per instance (0 to 10 seconds) for probalog (133), probalog engine (135), ProbLog (106), PITA (89), and tddlog (154).">
+            <p>Probalog is a fast implementation of probabilistic datalog. It uses a BDD (binary decision diagram) library to do probabilistic inference for logic programs, outperforming existing state-of-the-art implementations like ProbLog. Here's a small example from the repo: each edge exists with probability 0.5, <code>Path</code> is defined recursively, and each query asks how likely a path is (results shown as comments).</p>
+            <pre><code>#lang probalog
+
+Edge("a", "b") :: 0.5.
+Edge("b", "c") :: 0.5.
+
+Path(x, y) :- Edge(x, y).
+Path(x, z) :- Path(x, y), Edge(y, z).
+
+? Path("a", "b").   % 0.5
+? Path("a", "c").   % 0.25
+? Path("b", "c").   % 0.5</code></pre>
+            <p>Here's a cactus plot of its performance against other similar languages on a collection of benchmarks.</p>
+            <img class="figure" src="img/probalog-cactus-plot.png" loading="lazy" alt="Cactus plot of instances solved versus time limit per instance (0 to 10 seconds) for probalog (133), probalog engine (135), ProbLog (106), PITA (89), and tddlog (154).">
             <p>I am currently working on making it even faster to try to compete with tddlog, and adding features to make it usable.</p>
             <nav class="dlg-nav">
                 <span></span>
@@ -466,7 +649,7 @@
                 <a href="https://smaran-teja.github.io/roulette-bench-data/scaling.html"><img src="img/roulette/network-timing.svg" alt="Timing for the network scaling benchmark: real, CPU and GC time in milliseconds as problem size grows" width="420" height="360" loading="lazy"></a>
                 <a href="https://smaran-teja.github.io/roulette-bench-data/scaling.html"><img src="img/roulette/n-grid-timing.svg" alt="Timing for the n-grid scaling benchmark: real, CPU and GC time in milliseconds as problem size grows" width="420" height="360" loading="lazy"></a>
             </div>
-            <p class="plots-caption">Plots from the benchmark site &middot; scroll for more &rarr;</p>
+            <p class="plots-caption">Plots from the benchmark site &middot; click one to open its page</p>
             <nav class="dlg-nav">
                 <button commandfor="dlg-probalog" command="show-modal">&lsaquo; Probalog</button>
                 <button commandfor="dlg-feedbot" command="show-modal">Feedbot &rsaquo;</button>
@@ -477,9 +660,9 @@
         <div class="dlg">
             <button class="dlg-close" commandfor="dlg-feedbot" command="close" aria-label="Close">&times;</button>
             <h3 id="dlg-feedbot-title" tabindex="-1" autofocus>Feedbot</h3>
-            <p class="dlg-links"><a href="https://pages.github.khoury.northeastern.edu/2500/2024F/feedbot.html">Website &rarr;</a> &nbsp;&middot;&nbsp; <a href="Feedbot paper.pdf">Paper (PDF) &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://github.com/NUFeedBot">Code &rarr;</a></p>
+            <p class="dlg-links"><a href="https://pages.github.khoury.northeastern.edu/2500/2024F/feedbot.html">Website &rarr;</a> &nbsp;&middot;&nbsp; <a href="feedbot-paper.pdf">Paper (PDF) &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://github.com/NUFeedBot">Code &rarr;</a></p>
             <p>Feedbot provides minor feedback on homework assignments on the first stage of the "design recipe" that a student gets wrong for individual implementations. Here's some example output. </p>
-            <img class="figure figure-bordered" src="feedbot%20example.png" alt="Example FeedBot feedback on a student's maybe-duplicate-string function: first it points out a missing Boolean parameter in the signature; after that is fixed, it points out the missing purpose statement. Each hint has Very Helpful, Somewhat Helpful, and Not Helpful rating buttons.">
+            <img class="figure figure-bordered" src="img/feedbot-example.png" loading="lazy" alt="Example FeedBot feedback on a student's maybe-duplicate-string function: first it points out a missing Boolean parameter in the signature; after that is fixed, it points out the missing purpose statement. Each hint has Very Helpful, Somewhat Helpful, and Not Helpful rating buttons.">
             <p>Unfortunately, the course that feedbot was built for (CS 2500: Fundamentals of Computer Science) has been replaced by a different course that no longer teaches the design recipe, however it appears that these new courses use <em>some</em> version of Feedbot to fit the new curriculum. To read more about how we used it in the Fall 2024 offering of CS 2500, check out the website linked above.</p>
             <nav class="dlg-nav">
                 <button commandfor="dlg-roulette" command="show-modal">&lsaquo; Roulette benchmarking suite</button>
@@ -491,7 +674,7 @@
         <div class="dlg">
             <button class="dlg-close" commandfor="dlg-synth" command="close" aria-label="Close">&times;</button>
             <h3 id="dlg-synth-title" tabindex="-1" autofocus>Synth</h3>
-            <p class="dlg-links"><a href="Synth paper.pdf">Draft paper (PDF) &rarr;</a></p>
+            <p class="dlg-links"><a href="synth-paper.pdf">Draft paper (PDF) &rarr;</a></p>
             <p>Synth is a llm-based program synthesis tool in python. The idea is to provide structure to llm generated output by manually specifying dependencies, function/class signatures and imports and leave their usage/implementation to be completed by an llm.</p>
             <p>Here's an example adapted from the paper: the programmer writes only the purpose statement, doctests, and a property-based test, and <code>@synth</code> fills in the method bodies when the module loads.</p>
             <pre><code>@synth(num_tries = 2)
@@ -517,7 +700,7 @@ def test_roundtrip(str):
 
 synth_start(globals())</code></pre>
             <p>The diagram below (redrawn from the paper) shows how this works. Implementations that pass are cached, so later loads take milliseconds. If a generated implementation fails a test, Synth re-queries the model with the failure as feedback, up to a retry limit.</p>
-            <img class="figure" src="img/synth-architecture.svg" alt="Architecture of Synth: if a cached implementation exists, synthesis succeeds; otherwise the LLM is queried for a new implementation, which is validated against the specification. If it validates, synthesis succeeds; if not, Synth re-queries while within the retry limit, and fails once the limit is reached.">
+            <img class="figure" src="img/synth-architecture.svg" loading="lazy" alt="Architecture of Synth: if a cached implementation exists, synthesis succeeds; otherwise the LLM is queried for a new implementation, which is validated against the specification. If it validates, synthesis succeeds; if not, Synth re-queries while within the retry limit, and fails once the limit is reached.">
             <nav class="dlg-nav">
                 <button commandfor="dlg-feedbot" command="show-modal">&lsaquo; Feedbot</button>
                 <span></span>

@@ -21,8 +21,6 @@ N = 36
 
 # Effort per month on a 1-5 scale, relative to each project's own peak (5 = busiest month): "YYYY-MM" -> level.
 # Omit months with no work.
-# Projects must be listed in the same order as on the page; only the last one
-# gets date labels under its axis.
 DATA = {
  "probalog": {
      "2026-07": 2,
@@ -89,16 +87,16 @@ def months():
             y, m = y + 1, 1
 
 
-def render(name, counts, mths, labelled):
+def render(name, counts, mths, captioned):
     """Return the inline SVG markup for one project's timeline."""
     width = N * (BW + GAP) - GAP
     ks = sorted(counts)
     rng = f"{mths[ks[0]]:%b '%y} – {mths[ks[-1]]:%b '%y}"
     out = [f'<!-- {name} (timeline): {counts} -->',
-           f'<span class="timeline"><svg class="spark" width="{width}" height="{AX if labelled else H + 4}" role="img" aria-label="{name}: effort per month on a 1 to {SCALE} scale, {rng}">',
+           f'<span class="timeline"><svg class="spark" width="{width}" height="{AX}" role="img" aria-label="{name} contribution timeline: effort per month on a 1 to {SCALE} scale, {rng}">',
            f'<line x1="0" y1="{H + .5}" x2="{width}" y2="{H + .5}"/>']
     for i, mo in enumerate(mths):
-        if labelled and mo.month in (1, 7):
+        if mo.month in (1, 7):
             x = i * (BW + GAP)
             tick = f'<line x1="{x + .5}" y1="{H}" x2="{x + .5}" y2="{H + 3}"/>'
             label = f"<text x=\"{x}\" y=\"{AX - 1}\">{mo:%b '%y}</text>"
@@ -106,7 +104,7 @@ def render(name, counts, mths, labelled):
     for i, v in sorted(counts.items()):
         h = max(2, round(v / SCALE * H))
         out.append(f'<rect x="{i * (BW + GAP)}" y="{H - h}" width="{BW}" height="{h}" rx="1"><title>{mths[i]:%b %Y}: effort {v}/{SCALE}</title></rect>')
-    out.append('</svg></span>')
+    out.append('</svg>' + ('<span class="timeline-label">Contribution timeline</span>' if captioned else '') + '</span>')
     return "\n".join(out)
 
 
@@ -122,11 +120,11 @@ def main():
         if bad:
             raise SystemExit(f"{name}: months outside the axis {mths[0]:%Y-%m}..{mths[-1]:%Y-%m}: {bad}")
         data[name] = {index[k]: v for k, v in d.items()}
-    last = list(data)[-1]
 
     page = PAGE.read_text()
+    first = list(data)[0]  # the first timeline carries the "contribution timeline" label
     for name, counts in data.items():
-        svg = render(name, counts, mths, name == last)
+        svg = render(name, counts, mths, name == first)
         page, n = re.subn(r'<!-- ' + re.escape(name) + r' \(timeline\).*?</span>',
                           lambda m: svg.replace("\n", "\n        "), page, flags=re.S)
         print(f"{name}: {'updated' if n == 1 else 'NOT FOUND in index.html'}")

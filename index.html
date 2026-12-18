@@ -16,11 +16,110 @@
     <meta property="og:image" content="https://smaran.io/profile.jpeg">
     <meta name="twitter:card" content="summary">
     <title>Smaran Teja</title>
+    <script>
+        // apply a saved light/dark choice before the page paints
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
     <style>
+        /* Colours: light by default, dark from the system setting or the toggle */
+        :root {
+            color-scheme: light;
+            --bg: #fbfaf7;
+            --accent: #c2410c;
+            --accent-bar: #dc6a2c;
+            --faint: #91887e;
+            --text: #33302c;
+            --link: #1a1a1a;
+            --card-hover: #fcf0e6;
+            --line-2: #ebe7df;
+            --line: #e7e3db;
+            --underline: #efb48c;
+            --muted: #766e65;
+            --text-p: #45403b;
+            --strong: #111;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --backdrop: rgba(0, 0, 0, 0.06);
+            --code-bg: #f2f0ea;
+            --line-dash: #ddd;
+            --selection: #fbd8c0;
+            --fainter: #bdb5ab;
+            --heading: #57514a;
+            --panel: #fff;
+            --figure-bg: transparent;
+            --sun: none;
+            --moon: inline;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                color-scheme: dark;
+                --bg: #171513;
+                --panel: #1f1c19;
+                --accent: #f4a066;
+                --accent-bar: #e0803f;
+                --faint: #877f75;
+                --text: #dcd6cf;
+                --link: #efe9e2;
+                --card-hover: #29211b;
+                --line-2: #302c28;
+                --line: #302c28;
+                --underline: #8c5534;
+                --muted: #9e958b;
+                --text-p: #cbc4bc;
+                --strong: #f5f1ec;
+                --shadow: rgba(0, 0, 0, 0.5);
+                --backdrop: rgba(0, 0, 0, 0.35);
+                --code-bg: #26221e;
+                --line-dash: #433d37;
+                --selection: #5c3721;
+                --fainter: #635c54;
+                --heading: #b1a99f;
+                --figure-bg: #fbfaf7;
+                --sun: inline;
+                --moon: none;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #171513;
+            --panel: #1f1c19;
+            --accent: #f4a066;
+            --accent-bar: #e0803f;
+            --faint: #877f75;
+            --text: #dcd6cf;
+            --link: #efe9e2;
+            --card-hover: #29211b;
+            --line-2: #302c28;
+            --line: #302c28;
+            --underline: #8c5534;
+            --muted: #9e958b;
+            --text-p: #cbc4bc;
+            --strong: #f5f1ec;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --backdrop: rgba(0, 0, 0, 0.35);
+            --code-bg: #26221e;
+            --line-dash: #433d37;
+            --selection: #5c3721;
+            --fainter: #635c54;
+            --heading: #b1a99f;
+            --figure-bg: #fbfaf7;
+            --sun: inline;
+            --moon: none;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            background: var(--bg);
+        }
+
+        ::selection {
+            background: var(--selection);
         }
 
         body {
@@ -30,14 +129,14 @@
             transition: margin-left 0.25s ease;
             padding: 60px 30px;
             line-height: 1.7;
-            color: #333;
+            color: var(--text);
         }
 
         h1 {
             font-size: 24px;
             line-height: 1.3;
             font-weight: 600;
-            color: #111;
+            color: var(--strong);
         }
 
         h2 {
@@ -50,14 +149,14 @@
             text-transform: uppercase;
             margin-top: 48px;
             margin-bottom: 16px;
-            color: #555;
+            color: var(--heading);
         }
 
         h2::after {
             content: "";
             flex: 1;
             height: 1px;
-            background: #e5e5e5;
+            background: var(--line);
         }
 
         h2:has(> a)::after {
@@ -66,39 +165,39 @@
 
         p {
             font-size: 15px;
-            color: #444;
+            color: var(--text-p);
             margin-bottom: 10px;
         }
 
         a {
-            color: #1a1a1a;
+            color: var(--link);
             text-decoration: underline;
-            text-decoration-color: #ccc;
+            text-decoration-color: var(--underline);
             text-decoration-thickness: 1px;
             text-underline-offset: 3px;
             transition: text-decoration-color 0.15s;
         }
 
         a:hover {
-            text-decoration-color: #1a1a1a;
+            text-decoration-color: var(--accent);
         }
 
         .inline-link {
             font: inherit;
-            color: #1a1a1a;
+            color: var(--link);
             background: none;
             border: 0;
             padding: 0;
             cursor: pointer;
             text-decoration: underline;
-            text-decoration-color: #ccc;
+            text-decoration-color: var(--underline);
             text-decoration-thickness: 1px;
             text-underline-offset: 3px;
             transition: text-decoration-color 0.15s;
         }
 
         .inline-link:hover {
-            text-decoration-color: #1a1a1a;
+            text-decoration-color: var(--accent);
         }
 
         h2 a {
@@ -108,12 +207,12 @@
         h2 a::after {
             content: " \2197";
             letter-spacing: 0;
-            color: #999;
+            color: var(--faint);
             transition: color 0.15s;
         }
 
         h2 a:hover::after {
-            color: #1a1a1a;
+            color: var(--link);
         }
 
         .ta-role {
@@ -126,12 +225,12 @@
         }
 
         .ta-course {
-            color: #333;
+            color: var(--text);
         }
 
         .ta-semester {
             font-size: 14px;
-            color: #999;
+            color: var(--faint);
         }
 
         .icon {
@@ -144,7 +243,7 @@
             stroke-width: 2;
             stroke-linecap: round;
             stroke-linejoin: round;
-            color: #777;
+            color: var(--muted);
         }
 
         .featured h2 {
@@ -164,17 +263,17 @@
         }
 
         .project:hover {
-            background: #f0f7f6;
+            background: var(--card-hover);
         }
 
         .project:has(.project-name:focus-visible) {
-            outline: 2px solid #1f6f6b;
+            outline: 2px solid var(--accent);
             outline-offset: -2px;
         }
 
         .project p {
             margin-bottom: 6px;
-            color: #444;
+            color: var(--text-p);
         }
 
         .timeline {
@@ -184,7 +283,7 @@
             gap: 10px;
             font-size: 12px;
             line-height: 1;
-            color: #999;
+            color: var(--faint);
         }
 
         .timeline-label {
@@ -194,20 +293,20 @@
         }
 
         .spark rect {
-            fill: #2a9d8f;
+            fill: var(--accent-bar);
         }
 
         .spark rect:hover {
-            fill: #1f6f6b;
+            fill: var(--accent);
         }
 
         .spark line {
-            stroke: #e5e5e5;
+            stroke: var(--line);
         }
 
         .spark text {
             font-size: 9px;
-            fill: #999;
+            fill: var(--faint);
         }
 
         .intro {
@@ -227,12 +326,12 @@
 
         .tagline {
             margin: 2px 0 0;
-            color: #777;
+            color: var(--muted);
         }
         .project-name {
             font: inherit;
             font-weight: 600;
-            color: #1f6f6b;
+            color: var(--accent);
             background: none;
             border: 0;
             padding: 0;
@@ -267,7 +366,7 @@
             gap: 4px;
             font-size: 20px;
             line-height: 20px;
-            color: #1f6f6b;
+            color: var(--accent);
             transition: transform 0.15s;
         }
 
@@ -293,7 +392,7 @@
 
         .project:hover .chev {
             transform: translateX(2px);
-            color: #1f6f6b;
+            color: var(--accent);
         }
 
         /* write-ups open as a side panel; the page shifts left to stay visible */
@@ -305,8 +404,8 @@
             max-width: none;
             height: 100dvh;
             max-height: none;
-            color: #333;
-            box-shadow: -12px 0 40px rgba(0, 0, 0, 0.1);
+            color: var(--text);
+            box-shadow: -12px 0 40px var(--shadow);
         }
 
         dialog[open] {
@@ -321,13 +420,12 @@
             margin-left: max(0px, calc((100vw - 600px - 560px) / 2));
         }
 
-        /* keep the card that was opened marked while its panel is open */
+        /* keep the card that was opened tinted while its panel is open */
         body:has(#dlg-probalog[open]) .project:has([commandfor="dlg-probalog"]),
         body:has(#dlg-roulette[open]) .project:has([commandfor="dlg-roulette"]),
         body:has(#dlg-feedbot[open]) .project:has([commandfor="dlg-feedbot"]),
         body:has(#dlg-synth[open]) .project:has([commandfor="dlg-synth"]) {
-            background: #f0f7f6;
-            box-shadow: inset 3px 0 0 #1f6f6b;
+            background: var(--card-hover);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -340,7 +438,7 @@
         }
 
         dialog::backdrop {
-            background: rgba(0, 0, 0, 0.06);
+            background: var(--backdrop);
         }
 
         .dlg {
@@ -351,7 +449,7 @@
         .dlg h3 {
             font-size: 18px;
             font-weight: 600;
-            color: #111;
+            color: var(--strong);
             margin-bottom: 12px;
         }
 
@@ -361,26 +459,26 @@
             right: 18px;
             font-size: 22px;
             line-height: 1;
-            color: #999;
+            color: var(--faint);
             background: none;
             border: 0;
             cursor: pointer;
         }
 
         .dlg-close:hover {
-            color: #333;
+            color: var(--text);
         }
 
         .diagram {
             margin: 18px 0;
             height: 160px;
-            border: 1px dashed #ddd;
+            border: 1px dashed var(--line-dash);
             border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 12px;
-            color: #bbb;
+            color: var(--fainter);
         }
 
         .figure {
@@ -406,12 +504,12 @@
 
         .plots-caption {
             font-size: 12px;
-            color: #999;
+            color: var(--faint);
             margin-bottom: 14px;
         }
 
         .figure-bordered {
-            border: 1px solid #eee;
+            border: 1px solid var(--line-2);
             padding: 10px;
         }
 
@@ -420,13 +518,13 @@
             justify-content: space-between;
             margin-top: 18px;
             padding-top: 12px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid var(--line-2);
         }
 
         .dlg-nav button {
             font: inherit;
             font-size: 13px;
-            color: #999;
+            color: var(--faint);
             background: none;
             border: 0;
             padding: 0;
@@ -434,18 +532,18 @@
         }
 
         .dlg-nav button:hover {
-            color: #1a1a1a;
+            color: var(--link);
         }
 
         .dlg pre {
             margin: 14px 0 16px;
             padding: 12px 14px;
-            background: #f6f6f6;
+            background: var(--code-bg);
             border-radius: 6px;
             overflow-x: auto;
             font-size: 12px;
             line-height: 1.5;
-            color: #333;
+            color: var(--text);
         }
 
         .dlg code {
@@ -461,6 +559,52 @@
             font-size: 14px;
             margin: -6px 0 14px;
         }
+
+        dialog {
+            background: var(--panel);
+        }
+
+        /* plots and diagrams keep a light "paper" behind them in dark mode */
+        .figure,
+        .plots img {
+            background: var(--figure-bg);
+            border-radius: 6px;
+        }
+
+        body {
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            padding: 6px;
+            background: none;
+            border: 0;
+            border-radius: 6px;
+            color: var(--faint);
+            cursor: pointer;
+            transition: color 0.15s;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle svg {
+            display: block;
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .theme-toggle .sun { display: var(--sun); }
+        .theme-toggle .moon { display: var(--moon); }
     </style>
 </head>
 <body>
@@ -470,6 +614,10 @@
             <h1>Hi! I'm Smaran Teja.</h1>
             <p class="tagline">Computer Science undergrad at Northeastern University</p>
         </div>
+        <button class="theme-toggle" id="theme-toggle" hidden aria-label="Switch to dark mode">
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
     </header>
 
     <h2>About Me</h2>
@@ -726,6 +874,19 @@ synth_start(globals())</code></pre>
         document.querySelectorAll('.dlg-nav button').forEach(b =>
             b.addEventListener('click', () => b.closest('dialog').close()));
         document.getElementById('dlg-' + location.hash.slice(1))?.showModal();
+        // Light/dark toggle (without JS the site simply follows the system setting)
+        const root = document.documentElement, toggle = document.getElementById('theme-toggle');
+        const systemDark = matchMedia('(prefers-color-scheme: dark)');
+        const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+        const syncToggle = () => toggle.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+            root.dataset.theme = isDark() ? 'light' : 'dark';
+            try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+            syncToggle();
+        });
+        systemDark.addEventListener('change', syncToggle);
+        syncToggle();
     </script>
 </body>
 </html>
